@@ -5,13 +5,7 @@ namespace FlightRouteGenerator
 {
     internal class AStarSearch
     {
-        private static int MAX_NON_IMPROVED_H_SCORE_ITERATIONS = 50;
-        // maximum number of A* explorations that can occur where the hScore becomes worse before
-        // a route discontinuity is declared.
-
-        private static int DIRECT_DISTANCE_DISCONTINUITY_CHECK_MULTIPLIER = 2;
         private AStarNode bestHScoreNode { get; set; }
-        private int nonImprovedHScoreIterations = 0;
         private double routeGreatCircleDistance { get; set; }
 
         public PriorityQueue<AStarNode, double> openSet { get; set; }
@@ -116,15 +110,6 @@ namespace FlightRouteGenerator
             }
 
             return newNode;
-        }
-
-        public AStarNode FindBestNodeToContinueRouteFromAfterDiscontinuity()
-        {
-            openSet.Clear();
-            membersOfOpenSet.Clear();
-            nonImprovedHScoreIterations = 0;
-
-            return bestHScoreNode;
         }
 
         public AStarNode ExpandGraphFromNodeUntilDestinationReached(AStarNode originNode, AirportRecord destinationAirport)
